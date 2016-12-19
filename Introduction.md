@@ -1,8 +1,7 @@
-# Introduction
-## What is RE:DOM?
+# What is RE:DOM?
 RE:DOM (pronounced /ˈriːdəm/, like __freedom__ without the first letter) is a tiny turboboosted JavaScript library for creating user interfaces. With RE:DOM you can develop web apps with 100 % JavaScript and web standards with minimum abstractions. It's like writing vanilla JavaScript, but with some sugar on it.
 
-## Getting started
+# Getting started
 Easiest way to get started is to create a simple HTML boilerplate page with RE:DOM imported:
 
 ```html
@@ -31,7 +30,7 @@ Easiest way to get started is to create a simple HTML boilerplate page with RE:D
 </html>
 ```
 
-## Syntax
+# Syntax
 RE:DOM uses [HyperScript](https://github.com/dominictarr/hyperscript) syntax for creating HTML elements:
 ```js
 el('h1', 'Hello world!') // <h1>Hello world!</h1>
