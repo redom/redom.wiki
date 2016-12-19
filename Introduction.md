@@ -61,3 +61,16 @@ class Hello {
   }
 }
 ```
+You don't have to use the class format if you don't want to:
+```js
+function Hello () {
+  this.el = el('h1', 
+    'Hello ',
+    this.target = text('world'),
+    '!'
+  );
+  this.update = function (data) {
+    this.target.textContent = data;
+  }
+}
+```
