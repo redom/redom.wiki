@@ -62,6 +62,7 @@ function Hello () {
   }
 }
 var hello = new Hello();
+
 mount(document.body, hello);
 ```
 It's recommended to use a preprocessor and ES2015 format:
@@ -84,4 +85,8 @@ class Login {
     };
   }
 }
+
+const login = new Login();
+
+mount(document.body, login);
 ```
