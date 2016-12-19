@@ -48,6 +48,9 @@ el('.hello',
 ```
 When creating view components, you can also save references while creating elements, but it's optional:
 ```js
+var el = redom.el;
+var mount = redom.mount;
+
 function Hello () {
   this.el = el('h1', 
     'Hello ',
@@ -58,9 +61,13 @@ function Hello () {
     this.target.textContent = data;
   }
 }
+var hello = new Hello();
+mount(document.body, hello);
 ```
 It's recommended to use a preprocessor and ES2015 format:
 ```js
+import { el, mount } from 'redom';
+
 class Login {
   constructor () {
     this.el = el('form#login', 
