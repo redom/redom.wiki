@@ -5,7 +5,9 @@ Modern web development have gone crazy. To get even started with frontend, you'l
 DOM is not that hard and especially not slow. Let's see how to do some basic stuff with it:
 ```js
 const hello = document.createElement('h1');
+
 hello.textContent = 'Hello world!';
+
 document.body.appendChild(hello);
 ```
 
