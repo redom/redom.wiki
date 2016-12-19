@@ -46,31 +46,35 @@ el('.hello',
 ); // <div class="hello"><h1>Hello world!</h1></div>
 
 ```
-When creating view components, you can also use references while creating elements, but it's optional:
-```js
-class Hello {
-  constructor () {
-    this.el = el('h1',
-      'Hello ',
-      this.target = text('world'), // save reference to text node to avoid querying
-      '!'
-    );
-  }
-  update (data) {
-    this.target.textContent = data;
-  }
-}
-```
-You don't have to use the class format if you don't want to:
+When creating view components, you can also save references while creating elements, but it's optional:
 ```js
 function Hello () {
   this.el = el('h1', 
     'Hello ',
-    this.target = text('world'),
+    this.target = text('world'), // Save reference to avoid querying
     '!'
   );
   this.update = function (data) {
     this.target.textContent = data;
+  }
+}
+```
+It's recommended to use a preprocessor and ES2015 format:
+```js
+class Login {
+  constructor () {
+    this.el = el('form#login', 
+      this.email = el('input', { type: 'email' }),
+      this.pass = el('input', { type: 'password' }),
+      this.submit = el('button', { type: 'submit' }, 'Sign in')
+    );
+    this.el.onsubmit = e => {
+      e.preventDefault();
+
+      const { email, pass } = this;
+
+      console.log(email, pass);
+    };
   }
 }
 ```
