@@ -1,8 +1,15 @@
 # Background
+
 Modern web development have gone crazy. To get even started with frontend, you'll need to learn dozens of libraries, bundlers, templating languages and so on. Instead of simplifying things we're actually making everything harder. Books like [Eloquent JavaScript](http://eloquentjavascript.net) teach us how to write eloquent plain JavaScript, but reality is different. Why is that?
 
+# What is RE:DOM?
+
+RE:DOM is a tiny turboboosted JavaScript for creating user interfaces. You can think of it like plain JavaScript but with some sugar on it. To learn RE:DOM it's good to know some basics of DOM controlling. Let's start!
+
 # How to control the DOM with plain JavaScript
+
 DOM is not that hard and especially not slow. Let's see how to do some basic stuff with it:
+
 ```js
 const hello = document.createElement('h1');
 
@@ -12,6 +19,7 @@ document.body.appendChild(hello);
 ```
 
 Then let's build a login form:
+
 ```js
 const form = document.createElement('form');
 const email = document.createElement('input');
@@ -37,7 +45,10 @@ form.appendChild(submit);
 document.body.appendChild(form);
 ```
 
+# How is RE:DOM different?
+
 Let's see how we can simplify these with RE:DOM:
+
 ```js
 import { el, mount } from 'redom';
 
@@ -45,6 +56,8 @@ const hello = el('h1', 'Hello world!');
 
 mount(document.body, hello);
 ```
+
+Simple, right?
 
 ```js
 import { el, mount } from 'redom';
@@ -71,8 +84,12 @@ const login = new Login();
 mount(document.body, login);
 ```
 
+Here I'm saving references to DOM elements while I'm creating them. It's optional. You don't also have to use classes if you think they're evil (they're not, really).
+
 # What about lists?
+
 Once again with plain JavaScript:
+
 ```js
 const ul = document.createElement('ul');
 
@@ -84,9 +101,11 @@ const ul = document.createElement('ul');
 
 document.body.appendChild(ul);
 ```
+
 I leave it to you figure out how to update it..
 
 With RE:DOM:
+
 ```js
 import { list, mount } from 'redom';
 
@@ -110,7 +129,7 @@ setTimeout(() => {
 }, 1000);
 ```
 
-This example updates the DOM with minimum modifications. You can also reorder/reuse DOM elements by key:
+That example updates the DOM with minimum modifications. You can also reorder/reuse DOM elements by key:
 
 ```js
 import { list, mount } from 'redom';
@@ -146,7 +165,9 @@ setTimeout(() => {
 ```
 
 # How to structure a RE:DOM application?
+
 It's recommended to create a base view and build the app hierarchially from that:
+
 ```js
 class App {
   constructor () {
