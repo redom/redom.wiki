@@ -92,4 +92,56 @@ const login = new Login();
 mount(document.body, login);
 ```
 
-work in progress.....
+# App structure
+It's recommended to create a base class and start building the app hierarchially:
+```js
+import { el, list, mount } from 'redom';
+
+class App {
+  constructor () {
+    this.el = el('.app',
+      this.menu = new Menu(),
+      this.content = new Content()
+    );
+  }
+  update (data) {
+    this.menu.update(data);
+    this.content.update(data);
+  }
+}
+class Menu {
+  constructor () {
+    this.el = el('.menu',
+      this.sections = list('.sections', MenuSection, 'id');
+    );
+  }
+  update (data) {
+    this.sections.update(data.sections);
+  }
+}
+class Content {
+  constructor () {
+    this.el = el('.content',
+      this.hello = el('h1', 
+        'Hello ',
+        this.target = text('world'),
+        '!'
+      )
+    );
+  }
+  update (data) {
+    this.target.textContent = data.hello;
+  }
+}
+
+const app = new App();
+
+app.update({
+  sections: [
+    { id: 'hello', name: 'Hello' }
+  ],
+  hello: 'RE:DOM'
+});
+
+mount(document.body, app);
+```
