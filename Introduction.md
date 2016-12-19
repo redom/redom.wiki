@@ -22,7 +22,7 @@ Easiest way to get started is to create a simple HTML boilerplate page with RE:D
       var el = redom.el;
       var mount = redom.mount;
 
-      var hello = el('h1', 'Hello world!') // <h1>Hello world!</h1>
+      var hello = el('h1', 'Hello world!'); // <h1>Hello world!</h1>
 
       mount(document.body, hello);
     </script>
