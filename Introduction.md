@@ -43,8 +43,7 @@ el('h1', { style: 'color: red;' } }); // <h1 style="color: red;"></h1>
 
 el('.hello',
   el('h1', 'Hello world!')
-);
-// <div class="hello"><h1>Hello world!</h1></div>
+); // <div class="hello"><h1>Hello world!</h1></div>
 
 ```
 When creating view components, you can also use references while creating elements, but it's optional:
