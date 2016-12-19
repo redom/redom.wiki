@@ -33,7 +33,11 @@ Easiest way to get started is to create a simple HTML boilerplate page with RE:D
 # Syntax
 RE:DOM uses [HyperScript](https://github.com/dominictarr/hyperscript) syntax for creating HTML elements:
 ```js
-el('h1', 'Hello world!') // <h1>Hello world!</h1>
+el('h1', 'Hello world!'); // <h1>Hello world!</h1>
+el('h1#hello', 'Hello!'); // <h1 id="hello">Hello!</h1>
+el('h1.hello', 'Hello!'); // <h1 class="hello">Hello!</h1>
+el('h1', { style: { color: 'red' } }); // <h1 style="color: red;"></h1>
+el('h1', { style: 'color: red;' } }); // <h1 style="color: red;"></h1>
 ```
 When creating view components, you can also use references while creating elements, but it's optional:
 ```js
