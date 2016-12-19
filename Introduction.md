@@ -1,78 +1,55 @@
-# What is RE:DOM?
-RE:DOM is a tiny turboboosted JavaScript library for creating user interfaces. With RE:DOM you can develop web apps with 100 % JavaScript and web standards with minimum abstractions. It's like writing vanilla JavaScript, but with some sugar on it.
+# Background
+Modern web development have gone crazy. To get even started with frontend, you'll need to learn dozens of libraries, bundlers, templating languages and so on. Instead of simplifying things we're actually making everything harder. Books like [Eloquent JavaScript](http://eloquentjavascript.net) teach us how to write eloquent plain JavaScript, but reality is different. Why is that?
 
-# Getting started
-Easiest way to get started is to create a simple HTML boilerplate page with RE:DOM imported:
-
-```html
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-    <title>RE:DOM boilerplate</title>
-    <style>
-      body {
-        font-family: sans-serif;
-      }
-    </style>
-  </head>
-  <body>
-    <script src="https://redom.js.org/redom.min.js"></script>
-    <script>
-      var el = redom.el;
-      var mount = redom.mount;
-
-      var hello = el('h1', 'Hello world!'); // <h1>Hello world!</h1>
-
-      mount(document.body, hello);
-    </script>
-  </body>
-</html>
+# How to control the DOM with plain JavaScript
+DOM is not that hard and especially not slow. Let's see how to do some basic stuff with it:
+```js
+const hello = document.createElement('h1');
+hello.textContent = 'Hello world!';
+document.body.appendChild(hello);
 ```
 
-# Syntax
-RE:DOM uses [HyperScript](https://github.com/dominictarr/hyperscript) syntax for creating HTML elements:
+Then let's build a login form:
 ```js
-el('h1', 'Hello world!'); // <h1>Hello world!</h1>
+const form = document.createElement('form');
+const email = document.createElement('input');
+const pass = document.createElement('input');
+const submit = document.createElement('button');
 
-el('h1#hello', 'Hello!'); // <h1 id="hello">Hello!</h1>
-el('h1.hello', 'Hello!'); // <h1 class="hello">Hello!</h1>
+email.type = 'email';
+pass.type = 'password';
+submit.type = 'submit';
 
-el('h1', { style: { color: 'red' } }); // <h1 style="color: red;"></h1>
-el('h1', { style: 'color: red;' } }); // <h1 style="color: red;"></h1>
+submit.textContent = 'Sign in';
 
-el('.hello',
-  el('h1', 'Hello world!')
-); // <div class="hello"><h1>Hello world!</h1></div>
+form.onsubmit = e => {
+  e.preventDefault();
 
+  console.log(email.value, pass.value);
+};
+
+form.appendChild(email);
+form.appendChild(pass);
+form.appendChild(submit);
+
+document.body.appendChild(form);
 ```
-When creating view components, you can also save references while creating elements, but it's optional:
+
+Let's see how we can simplify these with RE:DOM:
 ```js
-var el = redom.el;
-var mount = redom.mount;
+import { el, mount } from 'redom';
 
-function Hello () {
-  this.el = el('h1', 
-    'Hello ',
-    this.target = text('world'), // Save reference to avoid querying
-    '!'
-  );
-  this.update = function (data) {
-    this.target.textContent = data;
-  }
-}
-
-var hello = new Hello();
+const hello = el('h1', 'Hello world!');
 
 mount(document.body, hello);
 ```
-It's recommended to use a preprocessor and ES2015 format:
+
 ```js
-import { el, mount } from 'redom';
+import { el, mount } from 'redom';
 
 class Login {
   constructor () {
-    this.el = el('form#login', 
+    this.el = el('form',
       this.email = el('input', { type: 'email' }),
       this.pass = el('input', { type: 'password' }),
       this.submit = el('button', { type: 'submit' }, 'Sign in')
@@ -82,7 +59,7 @@ class Login {
 
       const { email, pass } = this;
 
-      console.log(email, pass);
+      console.log(email.value, pass.value);
     };
   }
 }
@@ -92,47 +69,153 @@ const login = new Login();
 mount(document.body, login);
 ```
 
-# App structure
-It's recommended to create a base class and start building the app hierarchially:
+# What about lists?
+Once again with plain JavaScript:
 ```js
-import { el, list, mount } from 'redom';
+const ul = document.createElement('ul');
 
+[1, 2, 3].forEach(item => {
+  const li = document.createElement('li');
+  li.textContent = item;
+  ul.appendChild(li);
+});
+
+document.body.appendChild(ul);
+```
+I leave it to you figure out how to update it..
+
+With RE:DOM:
+```js
+import { list, mount } from 'redom';
+
+class Li {
+  constructor () {
+    this.el = el('li');
+  }
+  update (item) {
+    this.el.textContent = item;
+  }
+}
+
+const ul = list('ul', Li);
+
+ul.update([1, 2, 3]);
+
+mount(document.body, ul);
+
+setTimeout(() => {
+  ul.update([2, 3, 4]);
+}, 1000);
+```
+
+This example updates the DOM with minimum modifications. You can also reorder/reuse DOM elements by key:
+
+```js
+import { list, mount } from 'redom';
+
+class Li {
+  constructor () {
+    this.el = el('li');
+  }
+  update (item) {
+    this.el.textContent = item.name;
+  }
+}
+
+const ul = list('ul', Li, 'id');
+
+ul.update([1, 2, 3].map(item => {
+  return {
+    id: item,
+    name: 'Item ' + item
+  }
+});
+
+mount(document.body, ul);
+
+setTimeout(() => {
+  ul.update([2, 3, 4].map(item => {
+    return {
+      id: item,
+      name: 'Item ' + item
+    }
+  });
+}, 1000);
+```
+
+# How to structure a RE:DOM application?
+It's recommended to create a base view and build the app hierarchially from that:
+```js
 class App {
   constructor () {
     this.el = el('.app',
       this.menu = new Menu(),
       this.content = new Content()
     );
+
+    this.el.addEventListener('section', e => {
+      e.stopPropagation();
+
+      this.data = {
+        ...this.data,
+        section: e.detail
+      };
+      this.update(this.data);
+    });
   }
   update (data) {
     this.menu.update(data);
     this.content.update(data);
+    this.data = data;
   }
 }
 
 class Menu {
   constructor () {
     this.el = el('.menu',
-      this.sections = list('.sections', MenuSection, 'id');
+      this.sections = list('.sections', MenuSection, 'id')
     );
   }
   update (data) {
-    this.sections.update(data.sections);
+    const { sections } = data;
+
+    this.sections.update(sections);
+  }
+}
+
+class MenuSection {
+  constructor () {
+    this.el = el('.section');
+
+    this.el.onclick = e => {
+      const { id } = this.data;
+      const event = new CustomEvent('section', { detail: id });
+
+      this.el.dispatchEvent(event);
+    }
+  }
+  update (data) {
+    const { id, name } = data;
+
+    this.el.textContent = section;
+    this.data = data;
   }
 }
 
 class Content {
   constructor () {
     this.el = el('.content',
-      this.hello = el('h1', 
-        'Hello ',
-        this.target = text('world'),
-        '!'
-      )
+      this.header = el('h1')
     );
   }
   update (data) {
-    this.target.textContent = data.hello;
+    const { sections, section } = data; 
+    const sectionLookup = sections.reduce((lookup, section) => {
+      lookup[section.id] = section;
+      return lookup;
+    }, {});
+
+    this.header.textContent = sectionLookup[section];
   }
 }
 
@@ -140,12 +223,11 @@ const app = new App();
 
 app.update({
   sections: [
-    { id: 'hello', name: 'Hello' }
+    { id: 'home', name: 'Home' },
+    { id: 'introduction', name: 'Introduction' }
   ],
-  hello: 'RE:DOM'
+  section: 'introduction'
 });
 
 mount(document.body, app);
 ```
-
-..work in progress......
