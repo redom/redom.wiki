@@ -109,6 +109,7 @@ class App {
     this.content.update(data);
   }
 }
+
 class Menu {
   constructor () {
     this.el = el('.menu',
@@ -119,6 +120,7 @@ class Menu {
     this.sections.update(data.sections);
   }
 }
+
 class Content {
   constructor () {
     this.el = el('.content',
